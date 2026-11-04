@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Login - Quórumpádel</title>
+        <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    </head>
+    <body>
+        <div class="box">
+            <h2>Iniciar Sesión en Quórumpádel</h2>
+            
+            <!-- Mensajes de error, logout o éxito de registro -->
+            <div th:if="${param.error}" class="alert-error">
+                Correo o contraseña incorrectos.
+            </div>
+            <div th:if="${param.logout}" class="alert-success">
+                Has cerrado sesión correctamente.
+            </div>
+            <div th:if="${param.registrado}" class="alert-success">
+                ¡Registro completado con éxito! Ya puedes iniciar sesión.
+            </div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="form-group">
+                    <label for="username">Correo electrónico:</label><br>
+                    <input type="text" id="username" name="username" required class="form-input">
+                </div>
+                
+                <div class="form-group-lg">
+                    <label for="password">Contraseña:</label><br>
+                    <input type="password" id="password" name="password" required class="form-input">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Entrar</button>
+                </div>
+            </form>
+
+            <!-- Enlace para ir al registro -->
+            <p class="text-center-mt">
+                ¿No tienes cuenta? <a th:href="@{/registro}">Regístrate aquí</a>
+            </p>
+        </div>
+    </body>
+</html>

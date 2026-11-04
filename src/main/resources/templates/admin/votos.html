@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Gestión de Votos - Administrador</title>
+        <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    </head>
+    <body>
+        <div class="admin-container">
+            <h2>Panel de Administración - Listado de Votos</h2>
+            <p>Aquí puedes ver todos los votos emitidos por los usuarios del sistema.</p>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Usuario</th>
+                        <th>Día de la semana</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="voto : ${votos}">
+                        <td th:text="${voto.id}">1</td>
+                        <td th:text="${voto.usuario.nombre}">Nombre</td>
+                        <td th:text="${voto.diaSemana}">Lunes</td>
+                        <td class="text-center">
+                            <!-- Formulario con botón para eliminar este voto -->
+                            <form th:action="@{/admin/votos/eliminar/{id}(id=${voto.id})}" method="post" style="display:inline;">
+                                <button type="submit" class="btn-danger">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(votos)}">
+                        <td colspan="4" class="empty-row">No hay votos registrados todavía.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="margin-top">
+                <a th:href="@{/}">Volver a la página principal</a>
+            </p>
+        </div>
+    </body>
+</html>
