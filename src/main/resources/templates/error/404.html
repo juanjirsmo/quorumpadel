@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>No encontrado</title>
+    </head>
+    <body style="text-align: center; padding-top: 50px;">
+        <h1 style="color: orange;">404 - No encontrado</h1>
+        <p th:text="${mensaje}">Mensaje de error</p>
+        <a th:href="@{/}">Volver al inicio</a>
+    </body>
+</html>

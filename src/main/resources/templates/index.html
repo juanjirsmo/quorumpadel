@@ -1,94 +1,109 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
-    <head>
-        <meta charset="UTF-8">
-        <title>Quórumpádel - Gestión de Partidos</title>
-        <link rel="stylesheet" th:href="@{/css/estilos.css}">
-    </head>
-    <body>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quórumpádel - Gestión de Partidos</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
 
-        <div class="user-banner">
-            <!-- Si el usuario NO está autenticado -->
-            <div th:if="${usuarioActual == null}">
-                <span>Sesión no iniciada</span> | 
-                <a th:href="@{/login}">Haz login aquí</a>
-            </div>
-
-            <!-- Si el usuario SÍ está autenticado -->
-            <div th:unless="${usuarioActual == null}">
-                <span>Conectado como: <b th:text="${usuarioActual}">Usuario</b></span>
-                <form th:action="@{/logout}" method="post" style="display:inline; margin-left: 10px;">
-                    <button type="submit" class="btn-logout">Cerrar sesión</button>
-                </form>
-            </div>
-
-            <!-- NUEVO: Solo se muestra si es administrador -->
-            <div th:if="${esAdmin}" style="text-align: center; margin: 15px 0;">
-                <a th:href="@{/admin/votos}" style="background: #2ecc71; color: white; padding: 8px 15px; text-decoration: none; border-radius: 4px; display: inline-block;">Gestionar Votos (Admin)</a>
-            </div>
-            
+    <header class="user-banner">
+        <!-- Si el usuario NO está autenticado -->
+        <div th:if="${usuarioActual == null}">
+            <span>Sesión no iniciada</span> |
+            <a th:href="@{/login}">Haz login aquí</a>
         </div>
 
-        <div class="main-container">
-            <!-- Formulario general para apuntarse seleccionando el día -->
-            <div style="text-align: center; margin-bottom: 20px;">
-                <!-- Mensaje de error si ya está apuntado -->
-                <div th:if="${errorMensaje}" style="color: #e74c3c; margin-bottom: 10px; font-weight: bold;" th:text="${errorMensaje}"></div>
+        <!-- Si el usuario SÍ está autenticado -->
+        <div th:unless="${usuarioActual == null}">
+            <span>Conectado como: <strong th:text="${usuarioActual}">Usuario</strong></span>
+            <form th:action="@{/logout}" method="post" style="display:inline; margin-left: 10px;">
+                <button type="submit" class="btn-logout">Cerrar sesión</button>
+            </form>
+        </div>
 
-                <form th:action="@{/votar}" method="post">
-                    <label for="diaSemana">Selecciona el día:</label>
-                    <select name="diaSemana" id="diaSemana" style="padding: 5px; margin-right: 10px;">
-                        <option th:each="dia : ${diasDisponibles}" 
-                                th:value="${dia.valor}" 
-                                th:text="${dia.texto}">
-                        </option>
-                    </select>
-                    <button type="submit" style="padding: 5px 15px; background-color: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer;">Apuntarme</button>
-                </form>
-            </div>
+        <!-- Panel de acceso rápido para administrador -->
+        <div th:if="${esAdmin}" style="text-align: center; margin: 15px 0;">
+            <a th:href="@{/admin/votos}"
+               style="background: #2ecc71; color: white; padding: 8px 15px; text-decoration: none; border-radius: 4px; display: inline-block;">
+                Gestionar Votos (Admin)
+            </a>
+        </div>
+    </header>
 
-            <!-- Contenedor de las tarjetas de los días -->
-            <div class="cards-wrapper">
-                <!-- Bucle de las tarjetas de los 7 días -->
-                <div th:each="dia : ${diasDisponibles}" class="box">
-                    <h2 th:text="'Quórumpádel - ' + ${dia.texto}">Quórumpádel</h2>
-                    
-                    <p>Estado para este día:</p>
-                    <p th:text="${dia.estadoMensaje}" style="font-weight: bold; color: #27ae60;"></p>
-                    
-                    <p>Total de apuntados: <strong th:text="${dia.totalVotos}">0</strong></p>
+    <main class="main-container">
+        <!-- Mensajes flash de éxito o error (Patrón PRG) -->
+        <div style="text-align: center; margin-bottom: 15px;">
+            <div th:if="${success}"
+                 style="color: #27ae60; margin-bottom: 10px; font-weight: bold;"
+                 th:text="${success}"></div>
 
-                    <h3>Pista 1 (Confirmados):</h3>
-                    <ul>
-                        <li th:if="${dia.pista1.isEmpty()}"><em>Nadie apuntado aún</em></li>
-                        <li th:each="jugador : ${dia.pista1}" th:text="${jugador}"></li>
-                    </ul>
+            <div th:if="${errorMensaje}"
+                 style="color: #e74c3c; margin-bottom: 10px; font-weight: bold;"
+                 th:text="${errorMensaje}"></div>
+        </div>
 
-                    <h3>Pista 2 (Ampliación):</h3>
-                    <ul>
-                        <li th:if="${dia.pista2.isEmpty()}"><em>Sin jugadores en ampliación</em></li>
-                        <li th:each="jugador : ${dia.pista2}" th:text="${jugador}"></li>
-                    </ul>
+        <!-- Formulario general para apuntarse seleccionando el día -->
+        <div style="text-align: center; margin-bottom: 20px;">
+            <form th:action="@{/votar}" method="post">
+                <label for="diaSemana">Selecciona el día:</label>
+                <select name="diaSemana" id="diaSemana" style="padding: 5px; margin-right: 10px;">
+                    <option th:each="dia : ${diasDisponibles}"
+                            th:value="${dia.valor}"
+                            th:text="${dia.texto}">
+                        Día
+                    </option>
+                </select>
+                <button type="submit"
+                        style="padding: 5px 15px; background-color: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                    Apuntarme
+                </button>
+            </form>
+        </div>
 
-                    <h3>Lista de Espera:</h3>
-                    <ul>
-                        <li th:if="${dia.listaEspera.isEmpty()}"><em>Vacía</em></li>
-                        <li th:each="jugador : ${dia.listaEspera}" th:text="${jugador}"></li>
-                    </ul>
+        <!-- Contenedor de las tarjetas de los días -->
+        <section class="cards-wrapper">
+            <div th:each="dia : ${diasDisponibles}" class="box">
+                <h2 th:text="'Quórumpádel - ' + ${dia.texto}">Quórumpádel</h2>
 
-                    <!-- Botón para desapuntarse -->
-                    <div style="margin-top: 15px; text-align: center;" th:if="${dia.usuarioApuntado}">
-                        <form th:action="@{/votar/eliminar}" method="post">
-                            <input type="hidden" name="diaSemana" th:value="${dia.valor}">
-                            <button type="submit" style="padding: 6px 15px; background-color: #c0392b; color: white; border: none; border-radius: 4px; cursor: pointer;">
-                                Desapuntarme de este día
-                            </button>
-                        </form>
-                    </div>
+                <p>Estado para este día:</p>
+                <p th:text="${dia.estadoMensaje}" style="font-weight: bold; color: #27ae60;"></p>
+
+                <p>Total de apuntados: <strong th:text="${dia.totalVotos}">0</strong></p>
+
+                <h3>Pista 1 (Confirmados):</h3>
+                <ul>
+                    <li th:if="${#lists.isEmpty(dia.pista1)}"><em>Nadie apuntado aún</em></li>
+                    <li th:each="jugador : ${dia.pista1}" th:text="${jugador}">Jugador</li>
+                </ul>
+
+                <h3>Pista 2 (Ampliación):</h3>
+                <ul>
+                    <li th:if="${#lists.isEmpty(dia.pista2)}"><em>Sin jugadores en ampliación</em></li>
+                    <li th:each="jugador : ${dia.pista2}" th:text="${jugador}">Jugador</li>
+                </ul>
+
+                <h3>Lista de Espera:</h3>
+                <ul>
+                    <li th:if="${#lists.isEmpty(dia.listaEspera)}"><em>Vacía</em></li>
+                    <li th:each="jugador : ${dia.listaEspera}" th:text="${jugador}">Jugador</li>
+                </ul>
+
+                <!-- Botón para desapuntarse si el usuario está apuntado ese día -->
+                <div style="margin-top: 15px; text-align: center;" th:if="${dia.usuarioApuntado}">
+                    <form th:action="@{/votar/eliminar}" method="post">
+                        <input type="hidden" name="diaSemana" th:value="${dia.valor}">
+                        <button type="submit"
+                                style="padding: 6px 15px; background-color: #c0392b; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                            Desapuntarme de este día
+                        </button>
+                    </form>
                 </div>
             </div>
-        </div>
+        </section>
+    </main>
 
-    </body>
+</body>
 </html>

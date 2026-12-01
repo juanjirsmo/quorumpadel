@@ -22,7 +22,7 @@
                 <tbody>
                     <tr th:each="voto : ${votos}">
                         <td th:text="${voto.id}">1</td>
-                        <td th:text="${voto.usuario.nombre}">Nombre</td>
+                        <td th:text="${voto.usuarioNombre}">Nombre</td>
                         <td th:text="${voto.diaSemana}">Lunes</td>
                         <td class="text-center">
                             <!-- Formulario con botón para eliminar este voto -->

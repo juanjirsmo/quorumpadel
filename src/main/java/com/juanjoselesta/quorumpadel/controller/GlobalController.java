@@ -5,11 +5,15 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import java.security.Principal;
 
-// Convertimos el controlador en un asistente global para todos los controladores
+// Utilizamos este controlador global para inyectar automaticamente
+// en el model de todas las vistas el nombre del usuario autenticado (usuarioActual) 
+// y si tiene rol de administrador (esAdmin), para evitar repetir esa logica en cada 
+// controlador.
 @ControllerAdvice
 public class GlobalController {
 
-    // Inyeccion global del nombre de usuario
+    // El valor devuelto por este metodo lo anadimos automaticamente al Model
+    // bajo el nombre usuarioActual
     @ModelAttribute("usuarioActual")
     public String usuarioActual(Principal principal) {
         return principal != null ? principal.getName() : null;

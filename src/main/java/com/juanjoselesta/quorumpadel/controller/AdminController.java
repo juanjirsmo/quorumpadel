@@ -1,7 +1,7 @@
 package com.juanjoselesta.quorumpadel.controller;
 
-import com.juanjoselesta.quorumpadel.repository.VotoRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.juanjoselesta.quorumpadel.service.VotoService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -9,33 +9,32 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-// Indicamos que es un controller para recibir peticiones y devolver vistas
 @Controller
-// Indicamos que este controlador gestionara las URL´s que comiencen por
-// "/admin"
+// Prefijamos todas las rutas de este controlador con "/admin"
 @RequestMapping("/admin")
-// Solo podran acceder los usuarios con rol de 'ADMIN'
+// Reforzamos la regla de SecurityConfig
 @PreAuthorize("hasRole('ADMIN')")
+@RequiredArgsConstructor
 public class AdminController {
 
-    // Permitimos al controlador comunicarse directamente con la base de datos sin
-    // necesidad de sentencias SQL
-    @Autowired
-    private VotoRepository votoRepository;
+    // Declaramos un atributo final de tipo VotoService para que Spring inyecte
+    // por constructor, la implementacion correspondiente
+    private final VotoService votoService;
 
-    // Metodo para listar votos
+    // Metodo para listar los votos
     @GetMapping("/votos")
     public String verTodosLosVotos(Model model) {
-        // Pasamos todos los votos a la vista
-        model.addAttribute("votos", votoRepository.findAll());
-        return "admin/votos"; // Buscará un archivo en templates/admin/votos.html
+        model.addAttribute("votos", votoService.obtenerTodos());
+        return "admin/votos";
     }
 
-    // Metodo para que el admin pueda eliminar un voto por su ID
+    // Metodo para eliminar votos
     @PostMapping("/votos/eliminar/{id}")
-    public String eliminarVoto(@PathVariable Long id) {
-        votoRepository.deleteById(id);
+    public String eliminarVoto(@PathVariable Long id, RedirectAttributes flash) {
+        votoService.eliminarPorIdAdmin(id);
+        flash.addFlashAttribute("success", "Voto eliminado correctamente");
         return "redirect:/admin/votos";
     }
 }

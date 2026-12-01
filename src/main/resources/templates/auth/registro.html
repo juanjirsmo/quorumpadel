@@ -13,7 +13,7 @@
         <div class="register-container">
             <h2>Registro de Nuevo Usuario</h2>
             
-            <form th:action="@{/registro}" th:object="${usuario}" method="post" class="form-margin-top">
+            <form th:action="@{/registro}" th:object="${usuarioRegistroDTO}" method="post" class="form-margin-top">
                 <div class="form-group">
                     <label>Nombre:</label><br>
                     <input type="text" th:field="*{nombre}" required class="form-input" />

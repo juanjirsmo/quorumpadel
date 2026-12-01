@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public class AuthController {
-    // Metodo para mostrar la vista de loogin
+    // Metodo para mostrar la vista de login
     @GetMapping("/login")
     public String mostrarLogin() {
         return "auth/login";

@@ -13,7 +13,9 @@ import org.springframework.security.web.SecurityFilterChain;
 // Activamos seguridad web por defecto de SpringSecurity
 @EnableWebSecurity
 
-// Habilitamos seguridad de anotaciones dentro de los metodos (@PreAuthorize)
+// Habilitamos seguridad de anotaciones dentro de las clases y metodos
+// (@PreAuthorize)
+// Con SpringSecurity, evaluaremos estas anotaciones
 @EnableMethodSecurity
 public class SecurityConfig {
 

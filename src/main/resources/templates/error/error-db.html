@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Error Crítico</title>
+    </head>
+    <body style="text-align: center; padding-top: 50px;">
+        <h1 style="color: red;">Error de Integridad</h1>
+        <p>No se pudo completar la operación porque los datos violan las reglas del sistema.</p>
+        <p><strong>Detalle:</strong> <span th:text="${mensaje}">Error</span></p>
+        <a th:href="@{/}">Regresar</a>
+    </body>
+</html>
