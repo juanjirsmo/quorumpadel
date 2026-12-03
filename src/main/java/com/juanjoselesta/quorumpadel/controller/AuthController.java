@@ -10,4 +10,9 @@ public class AuthController {
     public String mostrarLogin() {
         return "auth/login";
     }
+
+    @GetMapping("accessError")
+    public String accesoDenegado() {
+        return "error/accessError";
+    }
 }

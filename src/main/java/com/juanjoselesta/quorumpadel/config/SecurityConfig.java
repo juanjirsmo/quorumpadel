@@ -51,7 +51,15 @@ public class SecurityConfig {
 
                 .logout(logout -> logout
                         .logoutSuccessUrl("/")
-                        .permitAll());
+                        .permitAll())
+
+                .rememberMe(rm -> rm
+                        .key("quorumpadel-clave-secreta")
+                        .tokenValiditySeconds(1209600))
+
+                .exceptionHandling(ex -> ex
+                        .accessDeniedPage("/accessError"));
+
         // Crea el objeto de seguridad que utilizara SpringBoot
         return http.build();
     }
