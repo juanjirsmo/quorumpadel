@@ -14,6 +14,8 @@ import lombok.NoArgsConstructor;
 @Builder
 public class UsuarioRegistroDTO {
 
+    private Long id;
+
     @NotBlank(message = "El nombre es obligatorio")
     private String nombre;
 
@@ -24,4 +26,6 @@ public class UsuarioRegistroDTO {
     @NotBlank(message = "La contraseña es obligatoria")
     @Size(min = 4, message = "La contraseña debe tener al menos 4 caracteres")
     private String password;
+
+    private String rol;
 }

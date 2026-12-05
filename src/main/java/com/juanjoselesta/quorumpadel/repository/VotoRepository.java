@@ -17,4 +17,8 @@ public interface VotoRepository extends JpaRepository<Voto, Long> {
     // Metodo para eliminar los votos de dias pasados
     @Transactional
     void deleteByDiaSemanaBefore(String fechaLimite);
+
+    // Metodo para eliminar todos los votos de un usuario (borrado en cascada)
+    @Transactional
+    void deleteByUsuario(Usuario usuario);
 }

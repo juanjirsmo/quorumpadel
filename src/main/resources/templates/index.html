@@ -25,8 +25,12 @@
                 <span>Conectado como: <strong th:text="${usuarioActual}">Usuario</strong></span>
                 <form th:action="@{/logout}" method="post" style="display:inline; margin-left: 10px;">
                     <button type="submit" class="btn-logout">Cerrar sesión</button>
+                    <a th:href="@{/perfil}" style="margin-left: 10px;">Mi perfil</a>
                 </form>
             </div>
+        </header>
+
+        <main class="main-container">
 
             <!-- Panel de acceso rápido para administrador -->
             <div th:if="${esAdmin}" style="text-align: center; margin: 15px 0;">
@@ -34,10 +38,12 @@
                 style="background: #2ecc71; color: white; padding: 8px 15px; text-decoration: none; border-radius: 4px; display: inline-block;">
                     Gestionar Votos (Admin)
                 </a>
+                <a th:href="@{/admin/usuarios}"
+                style="background: #2980b9; color: white; padding: 8px 15px; text-decoration: none; border-radius: 4px; display: inline-block; margin-left: 8px;">
+                    Gestionar Usuarios (Admin)
+                </a>
             </div>
-        </header>
 
-        <main class="main-container">
             <!-- Mensajes flash de éxito o error (Patrón PRG + aviso AJAX) -->
             <div style="text-align: center; margin-bottom: 15px;">
                 <div id="ajax-success"

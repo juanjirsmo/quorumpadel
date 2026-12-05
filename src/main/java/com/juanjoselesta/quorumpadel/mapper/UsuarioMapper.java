@@ -13,9 +13,16 @@ public class UsuarioMapper {
         if (usuario == null) {
             return null;
         }
+        String rolVisible = "USER";
+        if (usuario.getRoles() != null && usuario.getRoles().stream()
+                .anyMatch(r -> "ADMIN".equalsIgnoreCase(r.getNombre()))) {
+            rolVisible = "ADMIN";
+        }
         return UsuarioRegistroDTO.builder()
+                .id(usuario.getId())
                 .nombre(usuario.getNombre())
                 .email(usuario.getEmail())
+                .rol(rolVisible)
                 .build();
     }
 
@@ -25,6 +32,7 @@ public class UsuarioMapper {
             return null;
         }
         return Usuario.builder()
+                .id(dto.getId())
                 .nombre(dto.getNombre())
                 .email(dto.getEmail())
                 .password(dto.getPassword())

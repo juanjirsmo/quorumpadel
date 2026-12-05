@@ -31,9 +31,51 @@ body {
     text-decoration: underline;
 }
 
+.user-session-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
 .main-container {
     max-width: 1200px;
-    margin: 40px auto 0 auto; /* Dejamos espacio arriba para que el banner no se solape con el contenido */
+    margin: 65px auto 0 auto; /* Espacio suficiente para que el banner superior derecho no invada el contenido */
+}
+
+/* Barra de acceso rápido para administrador */
+.admin-toolbar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.admin-btn {
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 14px;
+    display: inline-block;
+}
+
+.admin-btn-votos {
+    background-color: #2ecc71;
+}
+
+.admin-btn-votos:hover {
+    background-color: #27ae60;
+}
+
+.admin-btn-usuarios {
+    background-color: #2980b9;
+}
+
+.admin-btn-usuarios:hover {
+    background-color: #2471a3;
 }
 
 .cards-wrapper {

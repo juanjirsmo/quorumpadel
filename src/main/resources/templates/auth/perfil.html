@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Mi Perfil - Quórumpádel</title>
+        <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    </head>
+    <body>
+        <div class="box">
+            <h2>Mi Perfil</h2>
+
+            <div th:if="${errorMensaje}" style="color: #e74c3c; font-weight: bold; margin: 10px 0;" th:text="${errorMensaje}"></div>
+
+            <p><strong>Nombre:</strong> <span th:text="${usuario.nombre}">Nombre</span></p>
+            <p><strong>Email:</strong> <span th:text="${usuario.email}">email@ejemplo.com</span></p>
+
+            <hr class="margin-top">
+
+            <h3 class="alert-error">Zona de baja</h3>
+            <p>Si eliminas tu cuenta, se borrarán también todas tus inscripciones a partidos.</p>
+
+            <form th:action="@{/perfil/eliminar}" method="post"
+                  onsubmit="return confirm('¿Estás seguro de que deseas eliminar tu cuenta de forma permanente?');">
+                <input type="hidden" name="id" th:value="${usuario.id}">
+                <div class="form-actions margin-top">
+                    <button type="submit" class="btn-danger">Eliminar mi cuenta</button>
+                </div>
+            </form>
+
+            <p class="text-center margin-top">
+                <a th:href="@{/}">Volver al inicio</a>
+            </p>
+        </div>
+    </body>
+</html>
